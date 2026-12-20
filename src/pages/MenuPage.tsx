@@ -42,7 +42,13 @@ function useActiveCategory() {
             const section = document.getElementById(id);
             if (section) observer.observe(section);
         });
-        return () => observer.disconnect();
+        // At the very top no section is under the bar yet.
+        const onScroll = () => scrollY < 40 && setActive('starters');
+        addEventListener('scroll', onScroll, {passive: true});
+        return () => {
+            observer.disconnect();
+            removeEventListener('scroll', onScroll);
+        };
     }, []);
     return active;
 }
