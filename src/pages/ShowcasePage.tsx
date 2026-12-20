@@ -23,7 +23,9 @@ export default function ShowcasePage() {
             </header>
             <div className="flex min-h-0 flex-1 justify-center gap-6">
                 <iframe key={`menu-${run}`} title="Menu du client" src={menuPath(7)} className="h-full w-[390px] shrink-0 rounded-[2.25rem] border-[10px] border-ink bg-tile"/>
-                <iframe key={`kitchen-${run}`} title="Écran de la cuisine" src={kitchenPath} className="h-full min-w-0 max-w-5xl flex-1 rounded-2xl border-[10px] border-ink bg-ink"/>
+                <div className="glass min-w-0 max-w-5xl flex-1 overflow-hidden rounded-[2rem]">
+                    <iframe key={`kitchen-${run}`} title="Écran de la cuisine" src={kitchenPath} className="size-full"/>
+                </div>
             </div>
         </div>
     );

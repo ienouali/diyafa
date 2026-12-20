@@ -4,9 +4,11 @@ import {useCalls, useOrders, useSoldOut, type Order, type Status} from '../store
 import {isFramed, menuPath} from '../paths';
 import {choiceLabels} from '../components/CartSheet';
 
+if (isFramed) document.documentElement.classList.add('see-through');
+
 const COLUMNS: {status: Status; title: string; action: string; accent: string}[] = [
     {status: 'new', title: 'Nouvelles', action: 'Commencer', accent: 'bg-saffron text-ink'},
-    {status: 'cooking', title: 'En préparation', action: 'C’est prêt', accent: 'bg-[#8fa0ff] text-ink'},
+    {status: 'cooking', title: 'En préparation', action: 'C’est prêt', accent: 'bg-[#a9d0e8] text-ink'},
     {status: 'ready', title: 'À servir', action: 'Servie', accent: 'bg-[#5fd3a6] text-ink'},
 ];
 
@@ -58,10 +60,10 @@ export default function KitchenPage() {
     const toggle = (id: string) => setSoldOut((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
 
     return (
-        <div className="min-h-dvh bg-ink p-4 text-white md:p-6">
+        <div className={`min-h-dvh p-4 text-white md:p-6 ${isFramed ? '' : 'zellige'}`}>
             <header className="flex items-center justify-between gap-4">
                 <h1 className="text-3xl font-extrabold">Cuisine</h1>
-                {isFramed ? <span className="text-sm text-white/75">Diyafa, démo</span> : <a href={menuPath(7)} className="py-2 underline underline-offset-4">Voir le menu (démo)</a>}
+                {isFramed ? <span className="text-sm text-white/90">Diyafa, démo</span> : <a href={menuPath(7)} className="py-2 underline underline-offset-4">Voir le menu (démo)</a>}
             </header>
 
             <div aria-live="polite">
@@ -81,9 +83,9 @@ export default function KitchenPage() {
                 {COLUMNS.map(({status, title, action, accent}) => {
                     const items = orders.filter((order) => order.status === status);
                     return (
-                        <section key={status} aria-labelledby={status} className="rounded-2xl bg-white/8 p-3">
+                        <section key={status} aria-labelledby={status} className={`rounded-2xl p-3 ${isFramed ? 'bg-white/10 ring-1 ring-white/15' : 'glass'}`}>
                             <h2 id={status} className="mb-3 flex justify-between px-1 font-bold"><span>{title}</span><span className="tabular-nums">{items.length}</span></h2>
-                            {items.length === 0 ? <p className="px-1 pb-3 text-sm text-white/70">Rien pour le moment</p> : (
+                            {items.length === 0 ? <p className="px-1 pb-3 text-sm text-white/90">Rien pour le moment</p> : (
                                 <ul className="space-y-3">
                                     {items.map((order) => <Ticket key={order.id} order={order} now={now} action={action} accent={accent} onNext={() => dispatch({type: 'next', id: order.id})}/>)}
                                 </ul>
@@ -93,9 +95,9 @@ export default function KitchenPage() {
                 })}
             </div>
 
-            <section aria-labelledby="stock" className="mt-6">
+            <section aria-labelledby="stock" className={`mt-6 ${isFramed ? '' : 'glass rounded-2xl p-4'}`}>
                 <h2 id="stock" className="text-xl font-bold">Plats du jour</h2>
-                <p className="mb-3 text-sm text-white/75">Touchez un plat épuisé : il est aussitôt retiré du menu des clients.</p>
+                <p className="mb-3 text-sm text-white/90">Touchez un plat épuisé : il est aussitôt retiré du menu des clients.</p>
                 <div className="flex flex-wrap gap-2">
                     {DISHES.map((dish) => {
                         const out = soldOut.includes(dish.id);

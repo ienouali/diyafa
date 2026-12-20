@@ -82,7 +82,7 @@ export default function MenuPage() {
                     {table ? <span className="rounded-full bg-saffron px-3 py-1 text-sm font-bold text-ink">{t.table} {table}</span> : <span/>}
                     <div className="flex rounded-full bg-deep p-1" role="group" aria-label={t.language}>
                         {LANGS.map(({id, label, name}) => (
-                            <button key={id} type="button" lang={id} aria-label={name} aria-pressed={lang === id} onClick={() => setLang(id)} className="h-9 min-w-11 rounded-full px-2 text-sm font-bold aria-pressed:bg-white aria-pressed:text-blue">
+                            <button key={id} type="button" lang={id} aria-label={name} aria-pressed={lang === id} onClick={() => setLang(id)} className="h-9 min-w-11 rounded-full px-2 text-sm font-bold aria-pressed:bg-white aria-pressed:text-brand">
                                 {label}
                             </button>
                         ))}
@@ -101,7 +101,7 @@ export default function MenuPage() {
 
             <nav aria-label={t.categories} className="no-scrollbar sticky top-0 z-10 flex gap-1 overflow-x-auto border-b border-line bg-tile px-3 pt-3">
                 {CATEGORIES.map(({id, label}) => (
-                    <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} className="shrink-0 border-b-4 border-transparent px-3 pb-2.5 pt-2 font-bold text-soft aria-[current]:border-blue aria-[current]:text-ink">
+                    <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} className="shrink-0 border-b-4 border-transparent px-3 pb-2.5 pt-2 font-bold text-soft aria-[current]:border-brand aria-[current]:text-ink">
                         {label[lang]}
                     </a>
                 ))}
@@ -111,7 +111,7 @@ export default function MenuPage() {
                 {openOrders.length > 0 && <div className="pt-5"><OrderTracker orders={openOrders} lang={lang} t={t}/></div>}
 
                 <label className="mt-5 flex min-h-11 w-fit cursor-pointer items-center gap-3 font-medium">
-                    <input type="checkbox" className="size-5 accent-blue" checked={vegetarian} onChange={(event) => setVegetarian(event.target.checked)}/>
+                    <input type="checkbox" className="size-5 accent-brand" checked={vegetarian} onChange={(event) => setVegetarian(event.target.checked)}/>
                     {t.vegetarianOnly}
                 </label>
 
@@ -136,7 +136,7 @@ export default function MenuPage() {
                                             </p>
                                         </div>
                                         {!out && (
-                                            <button type="button" onClick={() => add(item)} aria-label={`${t.add} ${item.name[lang]}`} className="relative grid size-12 shrink-0 place-items-center rounded-full bg-blue text-2xl font-bold text-white hover:bg-deep active:scale-95">
+                                            <button type="button" onClick={() => add(item)} aria-label={`${t.add} ${item.name[lang]}`} className="relative grid size-12 shrink-0 place-items-center rounded-full bg-brand text-2xl font-bold text-white hover:bg-deep active:scale-95">
                                                 <span aria-hidden="true">+</span>
                                             </button>
                                         )}

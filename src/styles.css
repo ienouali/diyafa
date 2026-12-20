@@ -4,12 +4,12 @@
 
 @theme {
   --font-sans: "Bricolage Grotesque Variable", "Noto Sans Arabic Variable", system-ui, sans-serif;
-  --color-tile: #eef2f6;
-  --color-ink: #11163a;
-  --color-soft: #555c80;
-  --color-line: #d5dbe8;
-  --color-blue: #2438c9;
-  --color-deep: #172490;
+  --color-tile: #f1f4ef;
+  --color-ink: #16201a;
+  --color-soft: #55625a;
+  --color-line: #d6ddd5;
+  --color-brand: #374b3e;
+  --color-deep: #25342a;
   --color-saffron: #ffc23d;
   --color-harissa: #c8321c;
 }
@@ -20,15 +20,26 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
 
 .zellige {
-  background-color: var(--color-blue);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='1.5'%3E%3Cpath d='M32 8l7 9 11-3-3 11 9 7-9 7 3 11-11-3-7 9-7-9-11 3 3-11-9-7 9-7-3-11 11 3zM0 0l14 14M64 0L50 14M0 64l14-14M64 64L50 50M32 0v8M32 56v8M0 32h8M56 32h8'/%3E%3C/svg%3E");
+  background-color: var(--color-brand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23fff' stroke-opacity='.15' stroke-width='1.5'%3E%3Cpath d='M32 8l7 9 11-3-3 11 9 7-9 7 3 11-11-3-7 9-7-9-11 3 3-11-9-7 9-7-3-11 11 3zM0 0l14 14M64 0L50 14M0 64l14-14M64 64L50 50M32 0v8M32 56v8M0 32h8M56 32h8'/%3E%3C/svg%3E");
 }
+
+/* Frosted glass: light blur so the pattern behind stays visible. */
+.glass {
+  background: linear-gradient(145deg, rgb(255 255 255 / .2), rgb(255 255 255 / .07) 45%, rgb(255 255 255 / .12));
+  -webkit-backdrop-filter: blur(5px) saturate(115%);
+  backdrop-filter: blur(5px) saturate(115%);
+  border: 1px solid rgb(255 255 255 / .28);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -1px 0 rgb(255 255 255 / .1), 0 20px 50px rgb(10 18 13 / .35);
+}
+/* The kitchen inside the demo page: let the glass panel behind the frame show. */
+html.see-through body { background: transparent; }
 
 dialog.sheet {
   width: 100%; max-width: 32rem; max-height: 90dvh; margin: auto auto 0; padding: 0;
   border-radius: 1.75rem 1.75rem 0 0; background: #fff; color: inherit; overflow-y: auto;
 }
-dialog.sheet::backdrop { background: rgb(13 20 64 / .55); }
+dialog.sheet::backdrop { background: rgb(16 26 20 / .6); }
 dialog.sheet[open] { animation: rise .25s cubic-bezier(.2, .8, .2, 1); }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 .no-scrollbar { scrollbar-width: none; }

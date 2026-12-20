@@ -27,7 +27,7 @@ export default function DishSheet({dish, lang, t, soldOut, onClose, onAdd}: Prop
                     <legend className="mb-2 font-bold">{group.label[lang]}</legend>
                     <div className="flex flex-wrap gap-2">
                         {group.choices.map((choice) => (
-                            <label key={choice.id} className="cursor-pointer rounded-full px-4 py-2.5 ring-1 ring-line has-checked:bg-blue has-checked:text-white has-checked:ring-blue has-focus-visible:outline-3 has-focus-visible:outline-saffron">
+                            <label key={choice.id} className="cursor-pointer rounded-full px-4 py-2.5 ring-1 ring-line has-checked:bg-brand has-checked:text-white has-checked:ring-brand has-focus-visible:outline-3 has-focus-visible:outline-saffron">
                                 <input
                                     type="radio"
                                     className="sr-only"
@@ -60,7 +60,7 @@ export default function DishSheet({dish, lang, t, soldOut, onClose, onAdd}: Prop
                     type="button"
                     disabled={soldOut}
                     onClick={() => onAdd({dishId: dish.id, quantity, choices, note: note.trim()})}
-                    className="flex min-h-13 flex-1 items-center justify-between gap-3 rounded-full bg-blue px-6 font-bold text-white hover:bg-deep disabled:bg-soft"
+                    className="flex min-h-13 flex-1 items-center justify-between gap-3 rounded-full bg-brand px-6 font-bold text-white hover:bg-deep disabled:bg-soft"
                 >
                     <span>{soldOut ? t.soldOut : t.add}</span>
                     {!soldOut && <span className="tabular-nums">{price(total, lang)}</span>}
